@@ -1,0 +1,34 @@
+name: Backfill release metadata
+
+# Whenever a release is published, or an asset is added to an existing one, record
+# the asset URL, digest, size and upload time in the matching release.json so the
+# Launcher can fetch and verify archives without hand-maintained metadata.
+#
+# release.json is written only by this workflow; version.json stays hand-maintained.
+on:
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Never let two backfills race on the same branch.
+concurrency:
+  group: backfill-release-metadata
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Backfill release.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/backfill.py

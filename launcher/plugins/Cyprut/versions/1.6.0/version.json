@@ -1,9 +1,5 @@
 {
   "supportedVersions": [
     "1.3.2"
-  ],
-  "url": "https://github.com/renshengongji/cyprut-assets/releases/download/plugin/Cyprut/v1.6.0.zip",
-  "hash": "sha256:ad5213b4bf481744f18a78c03ac2ea19fecacd98c3d34d93ec3ae919fcfc9fb9",
-  "size": 36293049,
-  "lastModified": "2026-11-11T13:43:28+08:00"
+  ]
 }
