@@ -1,5 +1,9 @@
 {
   "supportedVersions": [
     "1.3.2"
-  ]
+  ],
+  "url": "https://github.com/renshengongji/cyprut-assets/releases/download/plugin/CareerStatsPanel/v2.0.0.zip",
+  "hash": "sha256:9125db401ee2a9c0ed58b14833775bc97a504a3697d2d5fb8655587184ca2bbb",
+  "size": 17506,
+  "lastModified": "2026-11-22T18:31:34+08:00"
 }

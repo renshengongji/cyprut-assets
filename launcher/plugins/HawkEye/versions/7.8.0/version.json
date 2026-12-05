@@ -1,5 +1,9 @@
 {
   "supportedVersions": [
     "1.3.2"
-  ]
+  ],
+  "url": "https://github.com/renshengongji/cyprut-assets/releases/download/plugin/HawkEye/v7.8.0.zip",
+  "hash": "sha256:fdf7ab3d39dc7f0f377e69ff367d981807df7f6cf8afba1428673b976a69b545",
+  "size": 41761,
+  "lastModified": "2026-11-20T23:35:14+08:00"
 }
