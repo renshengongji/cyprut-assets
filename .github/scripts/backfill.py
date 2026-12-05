@@ -97,11 +97,15 @@ def main() -> int:
         print(f"sweeping {len(tags)} releases")
 
     changed: list[Path] = []
+    failed: list[str] = []
     for tag in tags:
         try:
             release = api(f"/releases/tags/{tag}")
         except Exception as e:
-            print(f"  skip {tag}: {e}")
+            # A partial sweep must never be committed: an unreachable release could mean
+            # its metadata is stale, and pushing now would hide that.
+            print(f"  FAIL {tag}: {e}")
+            failed.append(tag)
             continue
 
         for asset in release.get("assets", []):
@@ -122,6 +126,10 @@ def main() -> int:
             else:
                 print(f"  unchanged {target.relative_to(ROOT)}")
 
+    if failed:
+        print(f"aborting: {len(failed)} release(s) could not be read: {', '.join(failed)}", file=sys.stderr)
+        return 1
+
     if not changed:
         print("no changes")
         return 0
@@ -130,10 +138,14 @@ def main() -> int:
         print(f"dry run: would commit {len(changed)} file(s)")
         return 0
 
+    # git wants repository-relative paths; absolute Windows paths with backslashes are
+    # silently ignored by `git add`, which would leave nothing staged.
+    relatives = [p.relative_to(ROOT).as_posix() for p in changed]
+
     for cmd in (
         ["git", "config", "user.name", "github-actions[bot]"],
         ["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"],
-        ["git", "add", "--", *[str(p) for p in changed]],
+        ["git", "add", "--", *relatives],
         ["git", "commit", "-m", f"backfill release metadata ({len(changed)} file(s))"],
         ["git", "push"],
     ):
