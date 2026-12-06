@@ -17,6 +17,13 @@ a manual edit.
 
 The asset naming convention is v<version>.zip, and one release holds every version
 of a single plugin (tag plugin/<id>) or the Launcher itself (tag launcher).
+
+Besides the release metadata this script keeps one directory of Launcher release
+notes per version: launcher/update/changelog/<version>/<locale>.json. It is a
+snapshot of the hand-written launcher/update/changelog/<locale>.json taken while
+version.json names that version, so the Launcher can list the notes of every
+version an update skips over. The flat files stay because clients released before
+versioned changelogs read them.
 """
 
 import json
@@ -32,6 +39,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 # Fields this script owns; release.json contains nothing else.
 MANAGED = ("url", "hash", "size", "lastModified")
+
+CHANGELOG_ROOT = ROOT / "launcher" / "update" / "changelog"
 
 
 def api(path: str):
@@ -85,6 +94,34 @@ def apply(path: Path, asset: dict) -> bool:
     return True
 
 
+def snapshot_changelogs() -> list[Path]:
+    """Copy the Launcher release notes under the version they belong to.
+
+    The hand-written files stay at launcher/update/changelog/<locale>.json; this writes
+    the same text to launcher/update/changelog/<version>/<locale>.json, where the
+    Launcher collects the notes of every version it updates through. Re-running is a
+    no-op, and a corrected changelog overwrites the snapshot of the current version.
+    """
+    version_file = ROOT / "launcher" / "update" / "version.json"
+    if not version_file.is_file():
+        return []
+    version = str(json.loads(version_file.read_text(encoding="utf-8-sig")).get("version") or "").strip()
+    if not version:
+        return []
+
+    changed: list[Path] = []
+    for source in sorted(CHANGELOG_ROOT.glob("*.json")):
+        target = CHANGELOG_ROOT / version / source.name
+        text = source.read_text(encoding="utf-8-sig")
+        if target.is_file() and target.read_text(encoding="utf-8-sig") == text:
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+        changed.append(target)
+        print(f"  snapshotted {target.relative_to(ROOT)}")
+    return changed
+
+
 def main() -> int:
     # Which release triggered us, if any; otherwise sweep every release.
     event = os.environ.get("GITHUB_EVENT_NAME")
@@ -130,6 +167,10 @@ def main() -> int:
         print(f"aborting: {len(failed)} release(s) could not be read: {', '.join(failed)}", file=sys.stderr)
         return 1
 
+    snapshotted = snapshot_changelogs()
+    changed.extend(snapshotted)
+    metadata_files = len(changed) - len(snapshotted)
+
     if not changed:
         print("no changes")
         return 0
@@ -137,6 +178,11 @@ def main() -> int:
     if os.environ.get("BACKFILL_DRY_RUN") == "1":
         print(f"dry run: would commit {len(changed)} file(s)")
         return 0
+
+    message = "backfill " + " and ".join(part for part in (
+        f"{metadata_files} release metadata file(s)" if metadata_files else "",
+        f"{len(snapshotted)} changelog snapshot(s)" if snapshotted else "",
+    ) if part)
 
     # git wants repository-relative paths; absolute Windows paths with backslashes are
     # silently ignored by `git add`, which would leave nothing staged.
@@ -146,7 +192,7 @@ def main() -> int:
         ["git", "config", "user.name", "github-actions[bot]"],
         ["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"],
         ["git", "add", "--", *relatives],
-        ["git", "commit", "-m", f"backfill release metadata ({len(changed)} file(s))"],
+        ["git", "commit", "-m", message],
         ["git", "push"],
     ):
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)

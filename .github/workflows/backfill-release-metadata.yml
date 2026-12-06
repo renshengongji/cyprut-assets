@@ -16,6 +16,10 @@ on:
     paths:
       - 'launcher/plugins/**/versions/*/version.json'
       - 'launcher/update/version.json'
+      # Root-level release notes only: the snapshot this workflow writes lives one
+      # level deeper (launcher/update/changelog/<version>/), so the bot's own commit
+      # cannot retrigger this workflow.
+      - 'launcher/update/changelog/*.json'
   release:
     types: [published, edited]
   schedule:
