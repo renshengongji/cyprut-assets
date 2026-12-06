@@ -1,0 +1,10 @@
+{
+    "added": [
+        "新增 RectMode 判定矩形选项：0 = 游戏给的全场 rect（默认，行为与之前一致）、1 = 线贴图标定的双打外沿矩形、2 = 单打外沿矩形",
+        "新增兼容性开关 KeepTrajectoryLine：设置里打开轨迹时，保证原版轨迹线不被别的插件关掉",
+        "新增兼容性开关 BlockCyprutTrajectoryHook：屏蔽 Cyprut 的轨迹钩子，避免它把原版轨迹线关掉"
+    ],
+    "fixed": [],
+    "changed": [],
+    "removed": []
+}

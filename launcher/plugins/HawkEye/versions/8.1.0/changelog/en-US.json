@@ -1,0 +1,10 @@
+{
+    "added": [
+        "New RectMode option: 0 = the game's full-court rect (default, same behaviour as before), 1 = the doubles outer boundary from line-texture calibration, 2 = the singles outer boundary",
+        "New compatibility switch KeepTrajectoryLine: keeps the vanilla trajectory line from being disabled by another plugin when the trajectory setting is on",
+        "New compatibility switch BlockCyprutTrajectoryHook: blocks Cyprut's trajectory hook, which turns the vanilla trajectory line off"
+    ],
+    "fixed": [],
+    "changed": [],
+    "removed": []
+}
