@@ -1,11 +1,17 @@
 name: Backfill release metadata
 
-# Whenever a release is published, or an asset is added to an existing one, record
+# Whenever version metadata is pushed, or a release is published/edited, record
 # the asset URL, digest, size and upload time in the matching release.json so the
 # Launcher can fetch and verify archives without hand-maintained metadata.
 #
 # release.json is written only by this workflow; version.json stays hand-maintained.
+# The push path filter deliberately excludes release.json, so the bot's own commit
+# cannot retrigger this workflow.
 on:
+  push:
+    paths:
+      - 'launcher/plugins/**/versions/*/version.json'
+      - 'launcher/update/version.json'
   release:
     types: [published, edited]
   workflow_dispatch:
