@@ -1,0 +1,12 @@
+{
+    "deprecated": [
+        "The version not support self-update, please go to discord manual download"
+    ],
+    "added": [
+        "refactor upstream product storage (only download 40~KB on start check)",
+        "(launcher) self-update & auto update"
+    ],
+    "changed": [
+        "improve Diagnostic Infos"
+    ]
+}

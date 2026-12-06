@@ -1,0 +1,12 @@
+{
+    "added": [
+        "Extension Diagnostic Infos"
+    ],
+    "fixed": [
+        "About tab zh-Hans I18n",
+        "Cloud Plugin Version Parser"
+    ],
+    "removed": [
+        "Cloud Plugin Quick Download Button"
+    ]
+}
