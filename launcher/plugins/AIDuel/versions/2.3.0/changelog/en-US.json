@@ -1,0 +1,14 @@
+{
+    "added": [
+        "The wardrobe pulls in Cyprut's custom clothes, rackets, shoes and other equipment directly; picks are saved and applied in matches by object reference",
+        "A Wardrobe button now sits after each player name in the picker list and opens that player's wardrobe directly",
+        "The wardrobe style list now supports the mouse: scroll wheel to page, left click a tile to submit it",
+        "Opening the wardrobe makes all rackets, tops, bottoms and shoes selectable without affecting career unlocks",
+        "New Random Pick button: picks a random player from the roster into the next empty slot, with a 2-second rolling animation, a reveal stage and a flash on the filled row"
+    ],
+    "fixed": [
+        "The cursor stayed on screen after leaving AI Duel, and the X aggressive mode no longer leaves stamina and intensity modified"
+    ],
+    "changed": [],
+    "removed": []
+}
