@@ -22,8 +22,6 @@ on:
       - 'launcher/update/changelog/*.json'
   release:
     types: [published, edited]
-  schedule:
-    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
