@@ -16,7 +16,30 @@ version.json and is never touched here, so an automatic backfill can never clobb
 a manual edit.
 
 The asset naming convention is v<version>.zip, and one release holds every version
-of a single plugin (tag plugin/<id>) or the Launcher itself (tag launcher).
+of a single plugin (tag plugin/<id>), a data package of a plugin
+(tag package/<id>/<package-id>) or the Launcher itself (tag launcher).
+
+Each release kind lives in its own tag namespace so no tag can ever be a path
+prefix of another (git refs cannot be both a file and a directory):
+
+    plugin/<id>                    plugin versions
+    package/<id>/<package-id>      data package versions
+    media/plugin/<id>              plugin media previews
+    media/package/<id>/<package-id>  data package media previews
+
+Media previews (thumbnail + gallery) live in their own releases, one zip per
+locale:
+
+    tag media/plugin/<id>                    assets <culture>.zip
+    tag media/package/<id>/<package-id>      assets <culture>.zip
+
+Each zip holds thumbnail.<ext> and gallery/*. Their metadata is collected in a
+generated release.json next to manifest.json (same directory as manifest.json),
+under a "media" key:
+
+    {"media": {"en-US": {"url": ..., "hash": ..., "size": ..., "lastModified": ...}, ...}}
+
+The entity-level release.json is bot-owned; other keys in it are preserved.
 
 Besides the release metadata this script keeps one directory of Launcher release
 notes per version: launcher/update/changelog/<version>/<locale>.json. It is a
@@ -66,11 +89,84 @@ def version_dir_for(tag: str, asset_name: str) -> Path | None:
     if tag == "launcher":
         return ROOT / "launcher" / "update"
     if tag.startswith("plugin/"):
-        plugin = tag[len("plugin/"):]
-        if not plugin:
+        rest = tag[len("plugin/"):]
+        if not rest or "/" in rest:
             return None
-        return ROOT / "launcher" / "plugins" / plugin / "versions" / version
+        return ROOT / "launcher" / "plugins" / rest / "versions" / version
+    if tag.startswith("package/"):
+        parts = tag[len("package/"):].split("/")
+        if len(parts) != 2 or not all(parts):
+            return None
+        plugin, package = parts
+        return ROOT / "launcher" / "plugins" / plugin / "packages" / package / "versions" / version
     return None
+
+
+def media_entity_dir_for(tag: str) -> Path | None:
+    """Map a media release tag onto the plugin/package directory that owns it.
+
+    Media releases use tag media/plugin/<id> (plugins) or
+    media/package/<id>/<package-id> (data packages).
+    """
+    if tag.startswith("media/plugin/"):
+        rest = tag[len("media/plugin/"):]
+        if rest and "/" not in rest:
+            return ROOT / "launcher" / "plugins" / rest
+        return None
+    if tag.startswith("media/package/"):
+        parts = tag[len("media/package/"):].split("/")
+        if len(parts) == 2 and all(parts):
+            plugin, package = parts
+            return ROOT / "launcher" / "plugins" / plugin / "packages" / package
+    return None
+
+
+def media_culture(asset_name: str) -> str | None:
+    """Return the locale of a media archive (<culture>.zip), or None."""
+    if not asset_name.endswith(".zip"):
+        return None
+    culture = asset_name[: -len(".zip")]
+    if culture and all(c.isalnum() or c == "-" for c in culture):
+        return culture
+    return None
+
+
+def media_entry(asset: dict, path: Path) -> dict:
+    digest = asset.get("digest") or ""
+    if not digest.startswith("sha256:"):
+        raise SystemExit(f"{path}: asset {asset['name']} has no sha256 digest (got {digest!r})")
+    return {
+        "url": asset["browser_download_url"],
+        "hash": digest,
+        "size": asset["size"],
+        "lastModified": asset["updated_at"],
+    }
+
+
+def apply_media(entity_dir: Path, media: dict[str, dict]) -> Path | None:
+    """Write the media entries into <entity_dir>/release.json (next to manifest.json).
+
+    Only the "media" key is managed here; other keys in the file are preserved for
+    future release-level metadata. Returns the path when the file changed.
+    """
+    path = entity_dir / "release.json"
+    data = json.loads(path.read_text(encoding="utf-8-sig")) if path.is_file() else {}
+    if not isinstance(data, dict):
+        data = {}
+    before = json.dumps(data, sort_keys=True)
+    if media:
+        data["media"] = {culture: media[culture] for culture in sorted(media)}
+    else:
+        data.pop("media", None)
+    if json.dumps(data, sort_keys=True) == before:
+        return None
+    if not data:
+        if path.is_file():
+            path.unlink()
+            return path
+        return None
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
 
 
 def apply(path: Path, asset: dict) -> bool:
@@ -145,7 +241,17 @@ def main() -> int:
             failed.append(tag)
             continue
 
+        media_dir = media_entity_dir_for(tag)
+        media: dict[str, dict] = {}
         for asset in release.get("assets", []):
+            if media_dir is not None:
+                culture = media_culture(asset["name"])
+                if culture is None:
+                    print(f"  skip {tag}/{asset['name']}: not a <culture>.zip media asset")
+                    continue
+                media[culture] = media_entry(asset, media_dir / "release.json")
+                continue
+
             version_dir = version_dir_for(tag, asset["name"])
             if version_dir is None:
                 print(f"  skip {tag}/{asset['name']}: no matching version directory")
@@ -162,6 +268,17 @@ def main() -> int:
                 print(f"  updated {target.relative_to(ROOT)}")
             else:
                 print(f"  unchanged {target.relative_to(ROOT)}")
+
+        if media_dir is not None:
+            if not media_dir.is_dir():
+                print(f"  skip {tag}: {media_dir.relative_to(ROOT)} is not a plugin/package directory")
+                continue
+            target = apply_media(media_dir, media)
+            if target is not None:
+                changed.append(target)
+                print(f"  updated {target.relative_to(ROOT)}")
+            else:
+                print(f"  unchanged {media_dir.relative_to(ROOT)}/release.json")
 
     if failed:
         print(f"aborting: {len(failed)} release(s) could not be read: {', '.join(failed)}", file=sys.stderr)
