@@ -23,7 +23,9 @@ a manual edit.
 
 The asset naming convention is v<version>.zip, and one release holds every version
 of a single plugin (tag plugin/<id>), a data package of a plugin
-(tag package/<id>/<package-id>) or the Launcher itself (tag launcher).
+(tag package/<id>/<package-id>) or the Launcher itself (tag launcher). The ids in
+tags are the directory names exactly: they are kebab-case, matching the folder
+under launcher/plugins (and its packages directory).
 
 Each release kind lives in its own tag namespace so no tag can ever be a path
 prefix of another (git refs cannot be both a file and a directory):
@@ -82,28 +84,6 @@ def api(path: str):
         return json.load(r)
 
 
-def id_key(value: str) -> str:
-    """Compare plugin/package ids ignoring casing and separators.
-
-    Release tags predate the kebab-case directory convention (plugin/Cyprut,
-    plugin/AIDuel), so match them to the directory with the same alphanumeric name
-    (plugin/cyprut, plugin/ai-duel).
-    """
-    return "".join(c for c in value.casefold() if c.isalnum())
-
-
-def find_entity_dir(parent: Path, name: str) -> Path | None:
-    """Return the existing child directory whose id matches name, if any."""
-    key = id_key(name)
-    if not key or not parent.is_dir():
-        return None
-    matches = [child for child in parent.iterdir() if child.is_dir() and id_key(child.name) == key]
-    if len(matches) > 1:
-        names = ", ".join(sorted(child.name for child in matches))
-        raise RuntimeError(f"{parent}: multiple directories match id {name!r}: {names}")
-    return matches[0] if matches else None
-
-
 def asset_version(asset_name: str) -> str | None:
     """Return the version named by a v<version>.zip asset, or None."""
     if not asset_name.endswith(".zip"):
@@ -128,22 +108,13 @@ def version_dir_for(tag: str, asset_name: str) -> Path | None:
         rest = tag[len("plugin/"):]
         if not rest or "/" in rest:
             return None
-        plugin_dir = find_entity_dir(ROOT / "launcher" / "plugins", rest)
-        if plugin_dir is None:
-            return None
-        return plugin_dir / "versions" / version
+        return ROOT / "launcher" / "plugins" / rest / "versions" / version
     if tag.startswith("package/"):
         parts = tag[len("package/"):].split("/")
         if len(parts) != 2 or not all(parts):
             return None
         plugin, package = parts
-        plugin_dir = find_entity_dir(ROOT / "launcher" / "plugins", plugin)
-        if plugin_dir is None:
-            return None
-        package_dir = find_entity_dir(plugin_dir / "packages", package)
-        if package_dir is None:
-            return None
-        return package_dir / "versions" / version
+        return ROOT / "launcher" / "plugins" / plugin / "packages" / package / "versions" / version
     return None
 
 
@@ -156,17 +127,14 @@ def media_entity_dir_for(tag: str) -> Path | None:
     if tag.startswith("media/plugin/"):
         rest = tag[len("media/plugin/"):]
         if rest and "/" not in rest:
-            return find_entity_dir(ROOT / "launcher" / "plugins", rest)
+            return ROOT / "launcher" / "plugins" / rest
         return None
     if tag.startswith("media/package/"):
         parts = tag[len("media/package/"):].split("/")
         if len(parts) == 2 and all(parts):
             plugin, package = parts
-            plugin_dir = find_entity_dir(ROOT / "launcher" / "plugins", plugin)
-            if plugin_dir is None:
-                return None
-            return find_entity_dir(plugin_dir / "packages", package)
-    return None
+            return ROOT / "launcher" / "plugins" / plugin / "packages" / package
+        return None
 
 
 def media_culture(asset_name: str) -> str | None:
@@ -378,7 +346,7 @@ def main() -> int:
 
         if tag.startswith("media/"):
             media_dir = media_entity_dir_for(tag)
-            if media_dir is None:
+            if media_dir is None or not media_dir.is_dir():
                 print(f"  skip {tag}: no matching plugin/package directory")
                 continue
             media: dict[str, dict] = {}
@@ -429,7 +397,7 @@ def main() -> int:
 
     # Remove metadata that no release backs. A release may be deleted, or may never
     # have existed for an entity copied from another branch: either way the Launcher
-    # must see no release, not metadata left behind from an earlier naming.
+    # must see no release, not metadata left behind from an earlier state.
     for version_dir in version_dirs():
         if version_dir in claimed_versions:
             continue
