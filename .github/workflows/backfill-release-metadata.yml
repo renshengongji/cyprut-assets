@@ -1,9 +1,9 @@
 name: Backfill release metadata
 
-# Whenever version metadata is pushed, a release is published/edited, or on a
-# periodic sweep, record the asset URL, digest, size and upload time in the
+# Whenever version metadata is pushed, a release is published/edited/deleted, or
+# on a periodic sweep, record the asset URL, digest, size and upload time in the
 # matching release.json so the Launcher can fetch and verify archives without
-# hand-maintained metadata.
+# hand-maintained metadata. Metadata whose release is gone is removed.
 #
 # GitHub emits no release event for uploading/replacing assets on an existing
 # release, so the scheduled sweep is the only automatic way to catch that case.
@@ -21,7 +21,7 @@ on:
       # cannot retrigger this workflow.
       - 'launcher/update/changelog/*.json'
   release:
-    types: [published, edited]
+    types: [published, edited, deleted]
   schedule:
     # Catch uploads/replacements on an existing release, which GitHub emits no
     # release event for.
