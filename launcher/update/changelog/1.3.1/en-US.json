@@ -1,0 +1,8 @@
+{
+    "changed": [
+        "Optimize cloud module UI"
+    ],
+    "fixed": [
+        "Unable to download plugin packages"
+    ]
+}
