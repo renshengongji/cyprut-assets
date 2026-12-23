@@ -15,7 +15,8 @@
         {
             "name": "Entangle",
             "role": "Artist",
-            "level": "secondary"
+            "level": "secondary",
+            "avatar": "avatars/onecat.jpg"
         }
     ]
 }
