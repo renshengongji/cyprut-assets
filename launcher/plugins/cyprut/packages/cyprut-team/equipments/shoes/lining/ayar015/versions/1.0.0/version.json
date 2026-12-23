@@ -1,0 +1,8 @@
+{
+    "requires": {
+        "equipments": "1.0.0"
+    },
+    "dependencies": {
+        "cyprut-team.shared": "1.0.0"
+    }
+}

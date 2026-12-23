@@ -1,5 +1,7 @@
 {
-    "author": "waneone",
+    "authors": [
+        "waneone"
+    ],
     "localizations": {
         "en-US": {
             "name": "AI Duel",

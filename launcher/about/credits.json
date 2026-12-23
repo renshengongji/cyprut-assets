@@ -1,0 +1,19 @@
+{
+    "credits": [
+        {
+            "name": "renshengongji",
+            "role": "Owner",
+            "level": "core"
+        },
+        {
+            "name": "waneone",
+            "role": "Collaborator",
+            "level": "secondary"
+        },
+        {
+            "name": "Entangle",
+            "role": "Artist",
+            "level": "secondary"
+        }
+    ]
+}

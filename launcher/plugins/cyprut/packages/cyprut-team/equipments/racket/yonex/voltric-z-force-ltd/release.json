@@ -1,0 +1,16 @@
+{
+  "media": {
+    "en-US": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.racket.yonex.voltric-z-force-ltd/en-US.zip",
+      "hash": "sha256:752b6249bf3bebef2a48a991b435a64a21dbf4cb0c29084d312d4267831a68de",
+      "size": 98765,
+      "lastModified": "2026-12-23T05:33:11Z"
+    },
+    "zh-Hans": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.racket.yonex.voltric-z-force-ltd/zh-Hans.zip",
+      "hash": "sha256:752b6249bf3bebef2a48a991b435a64a21dbf4cb0c29084d312d4267831a68de",
+      "size": 98765,
+      "lastModified": "2026-12-23T05:33:11Z"
+    }
+  }
+}

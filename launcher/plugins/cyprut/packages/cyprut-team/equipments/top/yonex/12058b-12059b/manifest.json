@@ -1,0 +1,17 @@
+{
+    "authors": [
+        "renshengongji",
+        "Entangle",
+        "waneone"
+    ],
+    "localizations": {
+        "en-US": {
+            "name": "YONEX 12058B / 12059B Tops (T-shirt / Sleeveless)",
+            "description": "2012 Malaysia for London Olympics"
+        },
+        "zh-Hans": {
+            "name": "YONEX 12058B / 12059B 上衣（短袖 / 无袖）",
+            "description": "2012 马来西亚伦敦奥运会"
+        }
+    }
+}

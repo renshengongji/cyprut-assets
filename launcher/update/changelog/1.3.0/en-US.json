@@ -1,0 +1,21 @@
+{
+    "added": [
+        "Package Manager (for plugin)",
+        "Cloud Module Media (thumbnail/gallery)",
+        "Cloud Plugin Documentation API",
+        "Custom background image"
+    ],
+    "fixed": [
+        "Launcher update progress",
+        "Cloud Plugin Version Parser"
+    ],
+    "changed": [
+        "Optimize UI performance",
+        "Improve changelog ui",
+        "Plugin Import File browser",
+        "Improve about tab"
+    ],
+    "removed": [
+        "Cloud Plugin Quick Download Button"
+    ]
+}

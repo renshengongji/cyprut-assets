@@ -1,0 +1,17 @@
+{
+    "authors": [
+        "renshengongji",
+        "Entangle",
+        "waneone"
+    ],
+    "localizations": {
+        "en-US": {
+            "name": "YONEX ARMORTEC 700",
+            "description": "Old"
+        },
+        "zh-Hans": {
+            "name": "YONEX ARMORTEC 700",
+            "description": "旧版"
+        }
+    }
+}

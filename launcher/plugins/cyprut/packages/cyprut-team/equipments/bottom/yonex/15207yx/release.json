@@ -1,0 +1,16 @@
+{
+  "media": {
+    "en-US": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.bottom.yonex.15207yx/en-US.zip",
+      "hash": "sha256:1d12499dac5fdf223c3d79f3576612b8b5909581accb0a16d87a2351a304e722",
+      "size": 296695,
+      "lastModified": "2026-12-23T05:33:47Z"
+    },
+    "zh-Hans": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.bottom.yonex.15207yx/zh-Hans.zip",
+      "hash": "sha256:1d12499dac5fdf223c3d79f3576612b8b5909581accb0a16d87a2351a304e722",
+      "size": 296695,
+      "lastModified": "2026-12-23T05:33:47Z"
+    }
+  }
+}

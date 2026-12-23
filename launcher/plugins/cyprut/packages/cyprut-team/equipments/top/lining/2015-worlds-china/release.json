@@ -1,0 +1,16 @@
+{
+  "media": {
+    "en-US": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.top.lining.2015-worlds-china/en-US.zip",
+      "hash": "sha256:2a2942fd10c012a217e4ded2b804ea20b8b9bd680f46935086aaa18b75d03a8e",
+      "size": 255160,
+      "lastModified": "2026-12-23T05:32:44Z"
+    },
+    "zh-Hans": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.top.lining.2015-worlds-china/zh-Hans.zip",
+      "hash": "sha256:2a2942fd10c012a217e4ded2b804ea20b8b9bd680f46935086aaa18b75d03a8e",
+      "size": 255160,
+      "lastModified": "2026-12-23T05:32:44Z"
+    }
+  }
+}

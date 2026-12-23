@@ -1,0 +1,16 @@
+{
+  "media": {
+    "en-US": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.racket.yonex.armortec-700/en-US.zip",
+      "hash": "sha256:b78d3eaa66f787d31be34af633396958a48fd338596089970a01f17aa49181f2",
+      "size": 87138,
+      "lastModified": "2026-12-23T05:33:37Z"
+    },
+    "zh-Hans": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.racket.yonex.armortec-700/zh-Hans.zip",
+      "hash": "sha256:b78d3eaa66f787d31be34af633396958a48fd338596089970a01f17aa49181f2",
+      "size": 87138,
+      "lastModified": "2026-12-23T05:33:37Z"
+    }
+  }
+}

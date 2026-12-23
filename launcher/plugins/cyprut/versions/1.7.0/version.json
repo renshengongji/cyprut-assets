@@ -1,5 +1,10 @@
 {
   "supportedVersions": [
     "1.3.2"
-  ] 
+  ],
+  "libraries": {
+    "modifyCharacters": "1.0.0",
+    "extendCharacters": "1.0.0",
+    "equipments": "1.0.0"
+  }
 }

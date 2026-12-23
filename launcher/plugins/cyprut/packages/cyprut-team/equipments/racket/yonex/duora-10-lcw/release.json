@@ -1,0 +1,16 @@
+{
+  "media": {
+    "en-US": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.racket.yonex.duora-10-lcw/en-US.zip",
+      "hash": "sha256:ec4e27e31b064617a3870d50fe642f33314f983904bdc1c35f0a4ab905411dd9",
+      "size": 89161,
+      "lastModified": "2026-12-23T05:33:16Z"
+    },
+    "zh-Hans": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.racket.yonex.duora-10-lcw/zh-Hans.zip",
+      "hash": "sha256:ec4e27e31b064617a3870d50fe642f33314f983904bdc1c35f0a4ab905411dd9",
+      "size": 89161,
+      "lastModified": "2026-12-23T05:33:16Z"
+    }
+  }
+}

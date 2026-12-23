@@ -1,0 +1,16 @@
+{
+  "media": {
+    "en-US": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.racket.yonex.astrox-99/en-US.zip",
+      "hash": "sha256:33abd342d60dfabae4ba131d4970aa5982a4cd2c786290b4518c3e5871e37ad1",
+      "size": 79813,
+      "lastModified": "2026-12-23T05:33:21Z"
+    },
+    "zh-Hans": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.racket.yonex.astrox-99/zh-Hans.zip",
+      "hash": "sha256:33abd342d60dfabae4ba131d4970aa5982a4cd2c786290b4518c3e5871e37ad1",
+      "size": 79813,
+      "lastModified": "2026-12-23T05:33:21Z"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+    "added": [
+        "Modding package namespace",
+        "Equipments modding",
+        "Racket Satellites (spawn rackets around the character)",
+        "Dropdown & multiple-choice full entry i18n"
+    ],
+    "changed": [
+        "Shot Animation Preset orderable",
+        "Improve shot animation preset apply presets"
+    ],
+    "fixed": [
+        "Fix shot error caused by character override",
+        "Fix nullable setting",
+        "Fix some ui i18n"
+    ]
+}

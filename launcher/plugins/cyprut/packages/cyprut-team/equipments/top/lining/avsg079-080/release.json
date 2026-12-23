@@ -1,0 +1,16 @@
+{
+  "media": {
+    "en-US": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.top.lining.avsg079-080/en-US.zip",
+      "hash": "sha256:c6439a510cb9508d92058e8fc05356a847ebaf64fb770a647589e3f1c5866311",
+      "size": 203697,
+      "lastModified": "2026-12-23T05:32:33Z"
+    },
+    "zh-Hans": {
+      "url": "https://github.com/renshengongji/cyprut-assets/releases/download/media/package/cyprut/cyprut-team.equipments.top.lining.avsg079-080/zh-Hans.zip",
+      "hash": "sha256:c6439a510cb9508d92058e8fc05356a847ebaf64fb770a647589e3f1c5866311",
+      "size": 203697,
+      "lastModified": "2026-12-23T05:32:33Z"
+    }
+  }
+}

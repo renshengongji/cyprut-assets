@@ -1,0 +1,15 @@
+{
+    "authors": [
+        "renshengongji",
+        "Entangle",
+        "waneone"
+    ],
+    "localizations": {
+        "en-US": {
+            "name": "Shared Assets"
+        },
+        "zh-Hans": {
+            "name": "共享资源"
+        }
+    }
+}

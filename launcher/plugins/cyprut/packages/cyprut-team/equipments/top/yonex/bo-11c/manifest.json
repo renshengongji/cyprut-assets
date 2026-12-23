@@ -1,0 +1,17 @@
+{
+    "authors": [
+        "renshengongji",
+        "Entangle",
+        "waneone"
+    ],
+    "localizations": {
+        "en-US": {
+            "name": "YONEX BO-11C Tank Top",
+            "description": "2008 China"
+        },
+        "zh-Hans": {
+            "name": "YONEX BO-11C 无袖上衣",
+            "description": "2008 中国队"
+        }
+    }
+}

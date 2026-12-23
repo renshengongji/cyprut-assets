@@ -1,7 +1,10 @@
 {
-    "author": "renshengongji",
+    "authors": [
+        "renshengongji"
+    ],
     "path": "Cyprut\\",
     "packagePath": "Cyprut\\userdata\\packages",
+    "docs": "docs",
     "localizations": {
         "en-US": {
             "name": "Cyprut",

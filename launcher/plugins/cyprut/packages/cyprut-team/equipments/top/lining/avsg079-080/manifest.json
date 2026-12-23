@@ -1,0 +1,17 @@
+{
+    "authors": [
+        "renshengongji",
+        "Entangle",
+        "waneone"
+    ],
+    "localizations": {
+        "en-US": {
+            "name": "LI-NING AVSG079 / AVSG080 Tops (Sleeveless / T-shirt)",
+            "description": "2012 China for London Olympics"
+        },
+        "zh-Hans": {
+            "name": "李宁 AVSG079 / AVSG080 上衣（无袖 / 短袖）",
+            "description": "2012 中国伦敦奥运会"
+        }
+    }
+}
