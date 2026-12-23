@@ -4,7 +4,8 @@
         {
             "name": "锯木头的獾",
             "role": "Gold",
-            "level": "gold"
+            "level": "gold",
+            "avatar": "avatars/badger.jpg"
         }
     ]
 }

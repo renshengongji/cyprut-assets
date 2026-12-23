@@ -3,12 +3,14 @@
         {
             "name": "renshengongji",
             "role": "Owner",
-            "level": "core"
+            "level": "core",
+            "avatar": "avatars/renshengongji.jpg"
         },
         {
             "name": "waneone",
             "role": "Collaborator",
-            "level": "secondary"
+            "level": "secondary",
+            "avatar": "avatars/waneone.jpg"
         },
         {
             "name": "Entangle",
