@@ -1,0 +1,41 @@
+name: 同步主仓库 → dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '只预览将要发生的变更，不修改任何仓库'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assets-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Configure git credentials
+        env:
+          GH_TOKEN: ${{ secrets.ASSETS_SYNC_TOKEN }}
+        run: gh auth setup-git
+
+      - name: Mirror main -> dev
+        env:
+          GH_TOKEN: ${{ secrets.ASSETS_SYNC_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(--source renshengongji/cyprut-assets --target renshengongji/cyprut-assets-dev)
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          python .github/scripts/sync_assets.py "${args[@]}"
