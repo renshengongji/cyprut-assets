@@ -470,9 +470,12 @@ def run_sync(source: str, target: str, dry_run: bool) -> int:
     )}
 
     with tempfile.TemporaryDirectory(prefix="assets-sync-") as tmp:
+        # Source is public: read over anonymous HTTPS. Writes to the target always go
+        # through its dedicated SSH deploy key (workflow configures ~/.ssh/config), so a
+        # repo-scoped API token is enough and workflow-file updates stay pushable.
         git(tmp, "init", "-q")
         git(tmp, "remote", "add", "source", f"https://github.com/{source}.git")
-        git(tmp, "remote", "add", "target", f"https://github.com/{target}.git")
+        git(tmp, "remote", "add", "target", f"git@github.com:{target}.git")
         git(tmp, "fetch", "--no-tags", "source", "+refs/heads/main:refs/remotes/source/main")
         source_head = git(tmp, "rev-parse", "refs/remotes/source/main").stdout.strip()
         target_head_before = _remote_main(tmp, "target")

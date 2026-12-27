@@ -26,10 +26,25 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Configure git credentials
+      - name: Configure deploy keys
         env:
-          GH_TOKEN: ${{ secrets.ASSETS_SYNC_TOKEN }}
-        run: gh auth setup-git
+          KEY_MAIN: ${{ secrets.ASSETS_SYNC_SSH_KEY_MAIN }}
+          KEY_DEV: ${{ secrets.ASSETS_SYNC_SSH_KEY_DEV }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$KEY_MAIN" > ~/.ssh/assets_sync_main
+          printf '%s\n' "$KEY_DEV" > ~/.ssh/assets_sync_dev
+          chmod 600 ~/.ssh/assets_sync_main ~/.ssh/assets_sync_dev
+          cat >> ~/.ssh/config <<'EOF'
+          Host github.com
+            User git
+            IdentityFile ~/.ssh/assets_sync_main
+            IdentityFile ~/.ssh/assets_sync_dev
+            IdentitiesOnly yes
+            StrictHostKeyChecking accept-new
+          EOF
+          chmod 600 ~/.ssh/config
 
       - name: Mirror dev -> main
         env:
