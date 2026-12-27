@@ -37,9 +37,15 @@ jobs:
           printf '%s\n' "$KEY_DEV" > ~/.ssh/assets_sync_dev
           chmod 600 ~/.ssh/assets_sync_main ~/.ssh/assets_sync_dev
           cat >> ~/.ssh/config <<'EOF'
-          Host github.com
+          Host github-main
+            HostName github.com
             User git
             IdentityFile ~/.ssh/assets_sync_main
+            IdentitiesOnly yes
+            StrictHostKeyChecking accept-new
+          Host github-dev
+            HostName github.com
+            User git
             IdentityFile ~/.ssh/assets_sync_dev
             IdentitiesOnly yes
             StrictHostKeyChecking accept-new
@@ -49,6 +55,7 @@ jobs:
       - name: Mirror dev -> main
         env:
           GH_TOKEN: ${{ secrets.ASSETS_SYNC_TOKEN }}
+          SYNC_TARGET_SSH_HOST: github-main
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           args=(--source renshengongji/cyprut-assets-dev --target renshengongji/cyprut-assets)
