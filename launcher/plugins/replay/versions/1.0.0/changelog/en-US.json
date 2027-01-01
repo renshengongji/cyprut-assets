@@ -1,0 +1,14 @@
+{
+    "added": [
+        "Silent background recording of local matches: shuttle position / rotation (denser sampling right after hits), the original match camera, character skeleton poses and match events; local matches are recorded by default, online matches are not",
+        "Press J after a point to replay the last point, L to replay the whole match; replay supports pause, speed control, frame stepping through real shuttle frames and PageUp / PageDown to move between rallies",
+        "Save a full match with S; the library (F5) supports playback, favourites and deletion; auto-save is off by default, and unsaved recordings are released when the next match starts or you leave",
+        "Multiple replay cameras: K cycles the original match camera, player follow, TV / high angle, team and free camera; 1-5 recall camera presets, Ctrl+1-5 save them, T locks / unlocks the free camera",
+        "Analysis layers: G toggles the shuttle path, top-down minimap and landing markers; R switches between the vanilla trail and the trail Mod; H hides / shows the replay HUD",
+        "Replay HUD: dark translucent controls, a progress bar with rally ticks and the original score panel; spectators applaud according to the recording timeline",
+        "The library can load original venues (Gymnasium / France-Coubertin / Malaysia-Axiata), spectators and lighting on its own; recordings are gzip-compressed v7 files with v4 to v6 read support"
+    ],
+    "fixed": [],
+    "changed": [],
+    "removed": []
+}

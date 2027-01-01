@@ -1,0 +1,15 @@
+{
+    "authors": [
+        "waneone"
+    ],
+    "localizations": {
+        "en-US": {
+            "name": "Pure Badminton Replay",
+            "description": "Local 3D match replay: records in the background, replay the last point with J, save full matches and browse recordings in a library (F5)."
+        },
+        "zh-Hans": {
+            "name": "比赛回放",
+            "description": "本地对局 3D 回放：后台静默录制，按 J 回看上一分，可保存整场录像并在片库（F5）播放、收藏和删除。"
+        }
+    }
+}
